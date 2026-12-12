@@ -41,6 +41,8 @@ x = np.arange(len(genera))
 y = [ count for _, count in hist ]
 k = [ name for name, _ in hist ]
 pt.bar(x, y, tick_label=k)
-pt.xticks(rotation=90, fontsize=1)
+#pt.xticks(rotation=90, fontsize=1)
+pt.xticks(rotation=90)
 pt.gca().set_yscale('log')
-pt.savefig('genera.png', dpi=1000)
+#pt.savefig('genera.png', dpi=1000)
+pt.show()

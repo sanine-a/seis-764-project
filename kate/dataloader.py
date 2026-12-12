@@ -1,11 +1,14 @@
 import csv
 import os
 import numpy as np
+import keras
 
 
 SPECIES_METADATA_PATH = "dataset/species_metadata.csv"
 IMAGE_METADATA_PATH = "dataset/plantnet300K_metadata.csv"
 IMAGES_PATH = "dataset/images"
+
+IMAGE_SIZE = (256,256)
 
 def create_labels(class_key):
 	next_id = 0
@@ -51,18 +54,24 @@ def load_key(key):
 		labels = test_labels,
 		label_mode="categorical",
 		shuffle=False,
+		pad_to_aspect_ratio=True,
+		image_size=IMAGE_SIZE,
 	)
 	train = keras.utils.image_dataset_from_directory(
 		IMAGES_PATH + "/train",
 		labels = train_labels,
 		label_mode="categorical",
 		shuffle=True,
+		pad_to_aspect_ratio=True,
+		image_size=IMAGE_SIZE,
 	)
 	val = keras.utils.image_dataset_from_directory(
 		IMAGES_PATH + "/val",
 		labels = val_labels,
 		label_mode="categorical",
 		shuffle=False,
+		pad_to_aspect_ratio=True,
+		image_size=IMAGE_SIZE,
 	)
 	return test, train, val, names
 
